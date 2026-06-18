@@ -1,0 +1,75 @@
+AdminBundle\Entity\Seguimiento:
+    type: entity
+    table: seguimiento
+    indexes:
+        idpaso:
+            columns:
+                - id_paso
+        idtramite:
+            columns:
+                - id_tramite
+        idusuario:
+            columns:
+                - id_usuario
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fecha:
+            type: date
+            nullable: true
+        estado:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                default: '''PENDIENTE'''
+    manyToOne:
+        idTramite:
+            targetEntity: Tramite
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tramite:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idPaso:
+            targetEntity: Paso
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_paso:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idUsuario:
+            targetEntity: Usuario
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_usuario:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idSolicitud:
+            targetEntity: Solicitud
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_solicitud:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

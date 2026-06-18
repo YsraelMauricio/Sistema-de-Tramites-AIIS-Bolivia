@@ -1,0 +1,108 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Ver Tipo de Tramite  {% endblock %}
+{% block contenido %}
+<!-- Contenido de la pagina -->
+<div class="center_col" role="main">
+<div class="">
+<div class="page-title">
+  <div class="title_left">
+  </div>
+</div>
+<div class="clearfix"></div>
+<div class="row">
+  <div class="col-md-12 col-sm-12 col-xs-12">
+    <div class="x_panel">
+        <div class="white-box">
+            <h3 class="box-title m-b-0">Datos de Tipo de Tramite </h3>
+            <p class="text-muted m-b-30">Los datos no se pueden modificar</p>
+            <div class="clearfix"></div>
+      </div>
+      <div class="x_content">
+      <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+        <div class="alert alert-success alert-dismissible fade in" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+          </button>
+            <!-- mensaje de guardado correcto -->
+            <div>{{ message }}</div>
+        </div>
+        {% endfor %}
+      <!-- fin letrero flash de guardado correctamente -->
+<!-- Inicio configuración del formulario --> 
+<div class="row">
+  <div class="col-sm-12">
+    <div class="white-box">
+    <!-- inicio formulario -->
+    <div id="demo-form2" class="form-horizontal form-label-left">
+<!-- Fin configuración del formulario --> 
+
+<!-- inicio Contenido a ver --> 
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12">Id: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="text" class="form-control" disabled="disabled" placeholder="{{ tramite.id }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12">Nombre: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="text" class="form-control" disabled="disabled" placeholder="{{ tramite.nombre }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12">Sigla: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="text" class="form-control" disabled="disabled" placeholder="{{ tramite.sigla }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12">Descripción: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="text" class="form-control" disabled="disabled" placeholder="{{ tramite.descripcion|raw }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12">Estado: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="textarea" class="form-control" disabled="disabled" placeholder="{{ tramite.estado }}">
+        </div>
+      </div>
+
+          <!-- Inicio de Botones -->
+          <div class="ln_solid"></div>
+          <div class="form-group">
+            <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+              <button class="btn btn-default btn-rounded" type="button">
+                <a href="{{ path('tramite_index') }}">Principal </a>
+              </button>
+{#              <button class="btn btn-default btn-rounded" type="button">#}
+{#                <a href="{{ path('tramite_edit', { 'id': tramite.id }) }}">Editar </a>#}
+{#              </button>#}
+              
+              <br> <br>
+              {{ form_start(delete_form) }}
+                <button type="submit" style="left:inherit" class="btn btn-danger btn-rounded ">Borrar</button>
+              {{ form_end(delete_form) }}
+      
+            </div>
+          </div>
+      <!-- Fin de Botones -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Fin formulario -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

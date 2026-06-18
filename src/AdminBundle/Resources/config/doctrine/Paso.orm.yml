@@ -1,0 +1,63 @@
+AdminBundle\Entity\Paso:
+    type: entity
+    table: paso
+    indexes:
+        idtramite:
+            columns:
+                - id_tramite
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        prioridad:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                default: '0'
+        nombre:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+        plazo:
+            type: string
+            nullable: false
+            length: 20
+            options:
+                fixed: false
+        requisito:
+            type: string
+            nullable: false
+            length: 100
+            options:
+                fixed: false
+    manyToOne:
+        idTramite:
+            targetEntity: Tramite
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tramite:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idArea:
+            targetEntity: Area
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_area:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

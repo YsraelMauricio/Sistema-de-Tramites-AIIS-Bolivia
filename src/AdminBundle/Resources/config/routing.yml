@@ -1,0 +1,49 @@
+admin_tramite:
+    resource: "@AdminBundle/Resources/config/routing/tramite.yml"
+    prefix:   /tramite
+
+admin_paso:
+    resource: "@AdminBundle/Resources/config/routing/paso.yml"
+    prefix:   /paso
+
+admin_requisito:
+    resource: "@AdminBundle/Resources/config/routing/requisito.yml"
+    prefix:   /requisito
+
+admin_solicitud:
+    resource: "@AdminBundle/Resources/config/routing/solicitud.yml"
+    prefix:   /solicitud
+
+admin_seguimiento:
+    resource: "@AdminBundle/Resources/config/routing/seguimiento.yml"
+    prefix:   /seguimiento
+
+finalizado:
+    resource: "@AdminBundle/Resources/config/routing/tramitefinalizado.yml"
+    prefix:   /finalizado
+
+area:
+    resource: "@AdminBundle/Resources/config/routing/area.yml"
+    prefix:   /area
+
+admin_sumariotramites:
+    resource: "@AdminBundle/Resources/config/routing/sumariotramites.yml"
+    prefix:   /sumariotramites
+
+login:
+    path:     /login
+    defaults: { _controller: AdminBundle:Login:login }
+
+usuario_index:
+    path:     /
+    defaults: { _controller: AdminBundle:Default:index }
+
+login_check:
+    path:     /login_check
+
+logout:
+    path:     /logout
+
+admin_homepage:
+    path:     /
+    defaults: { _controller: AdminBundle:Default:index }

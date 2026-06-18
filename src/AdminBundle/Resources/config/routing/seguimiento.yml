@@ -1,0 +1,14 @@
+seguimiento_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Seguimiento:index" }
+    methods:  GET
+
+seguimiento_finalizar:
+    path:     /{id}/finalizar
+    defaults: { _controller: "AdminBundle:Seguimiento:finalizar" }
+    methods:  [GET, POST]
+
+seguimiento_cancelar:
+    path:     /{id}/cancelar
+    defaults: { _controller: "AdminBundle:Seguimiento:cancelar" }
+    methods:  [GET, POST]

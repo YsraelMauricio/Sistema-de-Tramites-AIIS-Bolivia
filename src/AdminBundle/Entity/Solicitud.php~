@@ -1,0 +1,67 @@
+<?php
+
+namespace AdminBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Solicitud
+ *
+ * @ORM\Table(name="solicitud", indexes={@ORM\Index(name="fk_tramite", columns={"id_tramite"}), @ORM\Index(name="cliente", columns={"cliente"})})
+ * @ORM\Entity
+ */
+class Solicitud
+{
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $id;
+
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="fecha", type="date", nullable=true)
+     */
+    private $fecha = 'cast(current_timestamp() as date)';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="descripcion", type="text", length=65535, nullable=true)
+     */
+    private $descripcion = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="observacion", type="text", length=65535, nullable=true)
+     */
+    private $observacion = 'NULL';
+
+    /**
+     * @var \AdminBundle\Entity\Usuario
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Usuario")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="cliente", referencedColumnName="id")
+     * })
+     */
+    private $cliente;
+
+    /**
+     * @var \AdminBundle\Entity\Tramite
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Tramite")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_tramite", referencedColumnName="id")
+     * })
+     */
+    private $idTramite;
+
+
+}
+

@@ -1,0 +1,70 @@
+<?php
+
+namespace AdminBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Seguimiento
+ *
+ * @ORM\Table(name="seguimiento", indexes={@ORM\Index(name="idpaso", columns={"id_paso"}), @ORM\Index(name="idtramite", columns={"id_tramite"}), @ORM\Index(name="idusuario", columns={"id_usuario"})})
+ * @ORM\Entity(repositoryClass="AdminBundle\Repository\SeguimientoRepository")
+ */
+class Seguimiento
+{
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $id;
+
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="fecha", type="date", nullable=true)
+     */
+    private $fecha = 'cast(current_timestamp() as date)';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="estado", type="string", length=50, nullable=true)
+     */
+    private $estado = '\'PENDIENTE\'';
+
+    /**
+     * @var \AdminBundle\Entity\Tramite
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Tramite")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_tramite", referencedColumnName="id")
+     * })
+     */
+    private $idTramite;
+
+    /**
+     * @var \AdminBundle\Entity\Paso
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Paso")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_paso", referencedColumnName="id")
+     * })
+     */
+    private $idPaso;
+
+    /**
+     * @var \AdminBundle\Entity\Usuario
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Usuario")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_usuario", referencedColumnName="id")
+     * })
+     */
+    private $idUsuario;
+
+
+}
+

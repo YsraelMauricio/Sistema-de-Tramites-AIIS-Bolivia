@@ -1,0 +1,55 @@
+AdminBundle\Entity\Requisito:
+    type: entity
+    table: requisito
+    indexes:
+        id_tramite:
+            columns:
+                - id_tramite
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        detalle:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+        cantidad:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+        tipo:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+                default: ''''''''''
+        observaciones:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+                default: ''''''''''
+    manyToOne:
+        idTramite:
+            targetEntity: Tramite
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tramite:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

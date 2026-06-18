@@ -1,0 +1,39 @@
+usuario_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Usuario:index" }
+    methods:  GET
+
+usuario_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Usuario:show" }
+    methods:  GET
+
+usuario_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Usuario:new" }
+    methods:  [GET, POST]
+
+usuario_newcliente:
+    path:     /newcliente
+    defaults: { _controller: "AdminBundle:Usuario:newcliente" }
+    methods:  [GET, POST]
+
+usuario_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Usuario:edit" }
+    methods:  [GET, POST]
+
+usuario_editcliente:
+    path:     /{id}/editcliente
+    defaults: { _controller: "AdminBundle:Usuario:editcliente" }
+    methods:  [GET, POST]
+
+usuario_editimg:
+    path:     /{id}/editimg
+    defaults: { _controller: "AdminBundle:Usuario:editimg" }
+    methods:  [GET, POST]
+
+usuario_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Usuario:delete" }
+    methods:  DELETE

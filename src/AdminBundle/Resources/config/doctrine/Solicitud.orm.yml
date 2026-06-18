@@ -1,0 +1,62 @@
+AdminBundle\Entity\Solicitud:
+    type: entity
+    table: solicitud
+    indexes:
+        fk_tramite:
+            columns:
+                - id_tramite
+        cliente:
+            columns:
+                - cliente
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria de la tabla'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        fecha:
+            type: date
+            nullable: true
+        descripcion:
+            type: text
+            nullable: true
+            length: 65535
+            options:
+                fixed: false
+                comment: 'descripción del trabajo'
+                default: 'NULL'
+        observacion:
+            type: text
+            nullable: true
+            length: 65535
+            options:
+                fixed: false
+                comment: 'observaciones del cliente al dejar el equipo'
+                default: 'NULL'
+    manyToOne:
+        cliente:
+            targetEntity: Usuario
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                cliente:
+                    referencedColumnName: id
+            orphanRemoval: false
+        idTramite:
+            targetEntity: Tramite
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_tramite:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

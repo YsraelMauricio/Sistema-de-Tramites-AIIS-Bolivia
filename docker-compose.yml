@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: bd_service
+      MYSQL_USER: juanquimon  # Creador: Ysrael Mauricio Lopez Rossel
+      MYSQL_PASSWORD: 123456
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - usfa_net
+    command: --sql-mode="NO_AUTO_VALUE_ON_ZERO,ALLOW_INVALID_DATES"
+
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: bd_service
+      DB_USER: juanquimon  # Creador: Ysrael Mauricio Lopez Rossel
+      DB_PASSWORD: 123456
+      SECRET: ca67f3aa5d5e4f0221e55215e257f1d735f7a24e
+      DOCKER_DEV: "1"
+    volumes:
+      - .:/var/www/html:z
+    depends_on:
+      - db
+    networks:
+      - usfa_net
+
+volumes:
+  mysql_data:
+
+networks:
+  usfa_net:

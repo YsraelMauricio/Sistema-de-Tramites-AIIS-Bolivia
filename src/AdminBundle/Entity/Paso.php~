@@ -1,0 +1,57 @@
+<?php
+
+namespace AdminBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Paso
+ *
+ * @ORM\Table(name="paso", indexes={@ORM\Index(name="idtramite", columns={"id_tramite"})})
+ * @ORM\Entity
+ */
+class Paso
+{
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $id;
+
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="prioridad", type="integer", nullable=false)
+     */
+    private $prioridad = '0';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="nombre", type="string", length=255, nullable=false)
+     */
+    private $nombre;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="plazo", type="string", length=20, nullable=false)
+     */
+    private $plazo;
+
+    /**
+     * @var \AdminBundle\Entity\Tramite
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Tramite")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_tramite", referencedColumnName="id")
+     * })
+     */
+    private $idTramite;
+
+
+}
+

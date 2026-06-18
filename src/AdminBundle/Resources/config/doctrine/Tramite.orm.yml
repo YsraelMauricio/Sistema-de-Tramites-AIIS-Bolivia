@@ -1,0 +1,46 @@
+AdminBundle\Entity\Tramite:
+    type: entity
+    table: tramite
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria de la tabla'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+                comment: 'nombre del tipo de trabajo'
+                default: 'NULL'
+        sigla:
+            type: string
+            nullable: true
+            length: 20
+            options:
+                fixed: false
+                comment: 'sigla del tipo de trabajo'
+                default: 'NULL'
+        descripcion:
+            type: text
+            nullable: true
+            length: 65535
+            options:
+                fixed: false
+                comment: 'descripción del tipo de trabajo'
+                default: 'NULL'
+        estado:
+            type: string
+            nullable: true
+            length: 20
+            options:
+                fixed: false
+                default: 'NULL'
+    lifecycleCallbacks: {  }

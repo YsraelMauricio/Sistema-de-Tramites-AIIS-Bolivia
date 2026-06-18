@@ -1,0 +1,33 @@
+paso_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Paso:index" }
+    methods:  GET
+
+paso_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Paso:show" }
+    methods:  GET
+
+paso_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Paso:new" }
+    methods:  [GET, POST]
+
+paso_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Paso:edit" }
+    methods:  [GET, POST]
+
+paso_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Paso:delete" }
+    methods:  DELETE
+
+paso_phps:
+    path:     /phps
+    defaults: { _controller: "AdminBundle:Paso:phps" }
+
+
+paso_prueba:
+    path:   /prueba
+    defaults: { _controller: "AdminBundle:Paso:prueba" }

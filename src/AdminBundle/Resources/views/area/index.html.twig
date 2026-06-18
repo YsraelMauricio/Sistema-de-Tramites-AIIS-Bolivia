@@ -1,0 +1,93 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Lista de Areas  {% endblock %}
+{% block contenido %}
+<div class="clearfix"></div>
+<!-- Inicio tabla dinamica -->
+
+    <div class="x_content">
+      <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+            {% if message == 'El registro no se puede borrar porque tiene registros activos' %}
+                <div class="alert alert-danger alert-dismissible fade in" role="alert">
+            {% else %}
+                <div class="alert alert-success alert-dismissible fade in" role="alert">
+            {% endif %}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+            <!-- mensaje de guardado correcto -->
+            <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+      <!-- fin letrero flash de guardado correctamente -->
+    </div>
+
+    <DIV> <br>
+      <ul>
+        <a href="{{ path('area_new') }}" class="btn btn-default btn-rounded"><i class="fa fa-child m-right-xs"></i> Nuevo Area</a>
+      </ul>
+    </DIV>
+<div class="clearfix"></div>
+                <!-- /row -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="white-box">
+            <h3 class="box-title m-b-0">Lista de Areas</h3>
+            <p class="text-muted m-b-30">Las diferentes areas</p>
+            <div class="table-responsive">
+<!-- Fin tabla dinamica -->
+
+
+    <table id="myTable" class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nº</th>
+                <th>Id</th>
+                <th>Nombre del area</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% set c = 0 %}
+
+        {% for area in areas %}
+                {% set c = c + 1 %}
+            <tr>
+                <td>{{ c }}</td>
+                <td><a href="{{ path('area_show', { 'id': area.id }) }}">{{ area.id }}</a></td>
+                <td>{{ area.nombre }}</td>
+                <td>
+{#                 <a href="{{ path('area_show', { 'id': area.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-file-excel-o"></i> Ver </a>#}
+                 <a href="{{ path('area_show', { 'id': area.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-search"></i> Ver </a>
+                 <a href="{{ path('area_edit', { 'id': area.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-edit"></i> Editar </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+          <!-- Fin de la Tabla -->
+          </div>
+      </div>
+  </div>
+</div>
+
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+
+    <script>
+        $(document).ready(function () {
+            // debugger;
+            $('#myTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+//                        { extend: 'copy', text: 'Copiar' },
+                    { extend: 'excel', text: 'Exportar' },
+                    { extend: 'print', text: 'Imprimir' }
+                ]
+            });
+        });
+    </script>
+
+{% endblock %}

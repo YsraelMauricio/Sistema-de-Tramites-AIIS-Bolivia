@@ -1,0 +1,61 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Edición Usuario  {% endblock %}
+{% block contenido %}
+<!-- Contenido de la pagina -->
+<div class="center_col" role="main">
+<div class="">
+      <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+        <div class="alert alert-success alert-dismissible fade in" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+          </button>
+            <!-- mensaje de guardado correcto -->
+            <div>{{ message }}</div>
+        </div>
+        {% endfor %}
+      <!-- fin letrero flash de guardado correctamente -->
+<div><br></div>
+<div class="row">
+  <div class="col-sm-12 ">
+    <div class="white-box panel panel-default">
+
+        <h3 class="box-title m-b-0">Editar Datos de Usuario </h3>
+        <p class="text-muted m-b-30 font-13"> Remplazar la Imagen del Usuaroi </p>
+
+    <!-- Inicia formulario -->
+
+    {{ form_start(edit_form, {'enctype':'multipart/form-data', 'attr' : {'novalidate':'novalidate' } }) }}
+    <div class="form-horizontal form-label-left ">
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre"> </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+              {{ form_widget(edit_form.foto) }} 
+              <img src="{{ asset('foto/'~usuario.foto) }}" style="width: 15%"> <span class="text-info"> Imagen: {{ usuario.foto }} </span>
+          </div>
+          </div>
+      </div>
+
+      <!-- inicio botones -->
+        <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+          <button class="btn btn-default btn-rounded" type="button">
+            <a href="{{ path('usuario_edit', { 'id': usuario.id }) }}"> Retornar</a>
+          </button>
+        <!-- inicio boton de guardado -->
+            {{ form_widget(edit_form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+        <!-- fin boton de guardado --> 
+        </div>
+      <!-- fin botones -->
+      </div>
+
+    {{ form_end(edit_form) }}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

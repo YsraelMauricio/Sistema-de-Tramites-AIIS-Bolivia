@@ -1,0 +1,24 @@
+requisito_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Requisito:index" }
+    methods:  GET
+
+requisito_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Requisito:show" }
+    methods:  GET
+
+requisito_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Requisito:new" }
+    methods:  [GET, POST]
+
+requisito_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Requisito:edit" }
+    methods:  [GET, POST]
+
+requisito_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Requisito:delete" }
+    methods:  DELETE

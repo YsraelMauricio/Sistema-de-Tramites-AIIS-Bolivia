@@ -1,0 +1,24 @@
+equipo_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Equipo:index" }
+    methods:  GET
+
+equipo_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Equipo:show" }
+    methods:  GET
+
+equipo_new:
+    path:     /{id}/new
+    defaults: { _controller: "AdminBundle:Equipo:new" }
+    methods:  [GET, POST]
+
+equipo_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Equipo:edit" }
+    methods:  [GET, POST]
+
+equipo_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Equipo:delete" }
+    methods:  DELETE

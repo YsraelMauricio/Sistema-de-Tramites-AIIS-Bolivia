@@ -1,0 +1,197 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Edición Personal  {% endblock %}
+{% block contenido %}
+<!-- Contenido de la pagina -->
+<div class="center_col" role="main">
+<div class="">
+      <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+        <div class="alert alert-success alert-dismissible fade in" role="alert">
+          <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+          </button>
+            <!-- mensaje de guardado correcto -->
+            <div>{{ message }}</div>
+        </div>
+        {% endfor %}
+      <!-- fin letrero flash de guardado correctamente -->
+<div><br></div>
+<div class="row">
+  <div class="col-sm-12 ">
+    <div class="white-box panel panel-default">
+
+        <h3 class="box-title m-b-0">Editar Datos de Personal </h3>
+        <p class="text-muted m-b-30 font-13"> Los datos se pueden modificar </p>
+
+    <!-- Inicia formulario -->
+
+    {{ form_start(edit_form, {'attr' : {'novalidate':'novalidate' } }) }}
+    <div class="form-horizontal form-label-left ">
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Rol: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.role) }}
+          <span class="text-danger">{{ form_errors(edit_form.role) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Foto: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+              
+              <img src="{{ asset('foto/'~ usuario.foto) }}" style="width: 15%">                                                             
+              <span>  </span>
+              <button class="btn btn-default btn-rounded" type="button">
+                <a href="{{ path('usuario_editimg', { 'id': usuario.id }) }}"> Editar Foto</a>
+              </button><br>
+               <span>  {{ usuario.foto }} </span>
+
+          </div>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Nombre: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.nombre) }}
+          <span class="text-danger">{{ form_errors(edit_form.nombre) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Apellido Paterno: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.paterno) }}
+          <span class="text-danger">{{ form_errors(edit_form.paterno) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Apellido Materno: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.materno) }}
+          <span class="text-danger">{{ form_errors(edit_form.materno) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Cedula de Identidad: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.ci) }}
+          <span class="text-danger">{{ form_errors(edit_form.ci) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">C.I. Expedido en: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.idCiDepartamento) }}
+          <span class="text-danger">{{ form_errors(edit_form.idCiDepartamento) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Nivel Académico: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.gradoAcademico) }}
+          <span class="text-danger">{{ form_errors(edit_form.gradoAcademico) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Email: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.email) }}
+          <span class="text-danger">{{ form_errors(edit_form.email) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Teléfono: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.telefono) }}
+          <span class="text-danger">{{ form_errors(edit_form.telefono) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Usuario: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.usuario) }}
+          <span class="text-danger">{{ form_errors(edit_form.usuario) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Contraseña: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.password) }}
+          <span class="text-danger">{{ form_errors(edit_form.password) }}</span>
+        </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Dirección: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.direccion) }}
+          <span class="text-danger">{{ form_errors(edit_form.direccion) }}</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Observaciones: </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          {{ form_widget(edit_form.observaciones) }}
+          <span class="text-danger">{{ form_errors(edit_form.observaciones) }}</span>
+        </div>
+      </div>
+      <!-- inicio botones -->
+        <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+          <button class="btn btn-default btn-rounded" type="button">
+            {% if is_granted('ROLE_ADMIN') %}
+              <a href="{{ path('usuario_index') }}">Principal </a>
+            {% else %}
+              <a href="{{ path('admin_homepage') }}">Principal </a>
+            {% endif %}
+          </button>
+        <!-- inicio boton de guardado -->
+            {{ form_widget(edit_form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+        <!-- fin boton de guardado -->
+        </div>
+      <br><br>
+      <!-- fin botones -->
+      </div>
+
+
+    </div>
+
+    {{ form_end(edit_form) }}
+    <!-- Fin formulario -->
+
+        <!-- Inicio de Boton Borrar -->
+            {{ form_start(delete_form) }}
+                  <button type="submit" style="left:inherit" class="btn btn-danger btn-rounded ">Borrar</button>
+            {{ form_end(delete_form) }}
+        <!-- Fin de Boton Borrar -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script>
+    function controlnum(e) {
+      tecla = (document.all) ? e.keyCode : e.which;
+      if (tecla==8) return true; // para la tecla de retroseso
+      else if (tecla==0||tecla==9)  return true; //<-- PARA EL TABULADOR-> su keyCode es 9 pero en tecla se esta transformando a 0 asi que porsiacaso los dos
+      //patron =/^\d{0,8}(\.\d{0,3})?$/;// -> solo letras
+      patron =/[0-9\.\-\s]/;// -> solo numeros
+      te = String.fromCharCode(tecla);
+      return patron.test(te);
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Sumario de tramites {% endblock %}
+{% block contenido %}
+    <div class="clearfix"></div>
+    <!-- Inicio tabla dinamica -->
+
+    <div class="x_content">
+        <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+            <div class="alert alert-success alert-dismissible fade in" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+                </button>
+                <!-- mensaje de guardado correcto -->
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+        <!-- fin letrero flash de guardado correctamente -->
+    </div>
+
+<div class="clearfix"></div>
+    <!-- /row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="white-box">
+                <h3 class="box-title m-b-0">Sumario de tramites</h3>
+                <p class="text-muted m-b-30"></p>
+                <div class="table-responsive">
+                    <!-- Fin tabla dinamica -->
+
+{{ table|raw }}
+                    <!-- Fin de la Tabla -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+
+    <script>
+        $(document).ready(function () {
+            // debugger;
+            $('#myTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+//                        { extend: 'copy', text: 'Copiar' },
+                    { extend: 'excel', text: 'Exportar' },
+                    { extend: 'print', text: 'Imprimir' }
+                ]
+            });
+        });
+    </script>
+
+{% endblock %}

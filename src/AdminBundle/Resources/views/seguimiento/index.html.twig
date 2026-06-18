@@ -1,0 +1,104 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Lista de solicitudes {% endblock %}
+{% block contenido %}
+    <div class="clearfix"></div>
+    <!-- Inicio tabla dinamica -->
+
+    <div class="x_content">
+        <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+            <div class="alert alert-success alert-dismissible fade in" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+                </button>
+                <!-- mensaje de guardado correcto -->
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+        <!-- fin letrero flash de guardado correctamente -->
+    </div>
+
+<div class="clearfix"></div>
+    <!-- /row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="white-box">
+                <h3 class="box-title m-b-0">Seguimiento de tramites</h3>
+                <p class="text-muted m-b-30">listado general de pasos</p>
+                <div class="table-responsive">
+                    <!-- Fin tabla dinamica -->
+
+                    <table id="myTable" class="table table-striped">
+                        <thead>
+                        <tr>
+                            {# <th>Nº</th> #}
+                            {# <th>Id</th> #}
+                            <th>Solicitante</th>
+                            <th>Fecha<br>Inicio</th>
+                            <th>Paso del Tramite</th>
+                            <th>Motivo de Solicitud</th>
+                            <th>Tramite Elegido</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% set c = 0 %}
+
+                        {% set idx = 0 %}
+
+                        {% for seguimiento in Seguimiento %}
+
+                        {% set c = c + 1 %}
+                            <tr>
+                                {# <td>{{ c }}</td> #}
+                                {# <td>{{ seguimiento.id }}</td> #}
+                                <td>{{ seguimiento.idUsuario }}</td>
+                                <td>{{ seguimiento.fecha|date("d-m-Y") }}</td>
+                                <td><strong>{{ seguimiento.idPaso.prioridad }} - </strong>{{ seguimiento.idPaso.nombre }}</td>
+                                <td>{{ seguimiento.idSolicitud.descripcion }}</td>                                
+                                <td>{{ seguimiento.idTramite.nombre }}</td>
+                                <td>{{ seguimiento.estado }}<br>{{seguimiento.fecha|date("d-m-Y")}}</td>
+                                {# <td>{{ solicitud.idTramite }}</td> #}
+                                <td>
+                                {# <a href="{{ path('solicitud_show', { 'id': solicitud.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-file-excel-o"></i> Ver </a> #}
+                                {% if (seguimiento.estado == "PENDIENTE") %}
+                                <a href="{{ path('seguimiento_finalizar', { 'id': seguimiento.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-check"></i> Finalizar </a>
+                                <a href="{{ path('seguimiento_cancelar', { 'id': seguimiento.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-warning"></i> Cancelar </a>
+                                {% endif %}
+
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                    <!-- Fin de la Tabla -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+
+    <script>
+        $(document).ready(function () {
+            // debugger;
+            $('#myTable').DataTable({
+                order: [[3]],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+//                        { extend: 'copy', text: 'Copiar' },
+                    { extend: 'excel', text: 'Exportar' },
+                    { extend: 'print', text: 'Imprimir' }
+                ]
+            });
+        });
+    </script>
+
+{% endblock %}

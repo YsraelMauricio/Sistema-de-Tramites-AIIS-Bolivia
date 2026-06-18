@@ -1,0 +1,55 @@
+{% extends 'login.html.twig' %}
+  {% block titulo %}Sistema de Tramites ST{% endblock %}
+{% block login %}
+
+<div>
+  <div class="login_wrapper">
+    <div class="animate form login_form">
+      <section class="login_content">
+        {# colocar oblicagatorio de twig direccionando a login_path #}
+        <form action="{{ path("login_check") }}" method="post">
+
+
+          <div class="white-box">
+            <h3 class="box-title m-b-0">Iniciar Sesión</h3>
+            <small>Ingrese sus datos a continuación</small>
+            <br>
+          {% if error %}
+          <div class="alert alert-danger alert-dismissible fade in bs-glyphicons" role="alert">
+            <span class="glyphicon glyphicon-thumbs-down" aria-hidden="true"></span><br>
+            <strong>Error: Usuario y/o contraseña incorrecta.</strong>
+          </div>
+          {# {{error}} #}
+          {% endif %}
+          <br>
+          <div>
+            <input type="text" id="username" name="_username" value="{{ last_username }}" class="form-control" placeholder="Usuario" required="" />
+          </div>
+          <br>
+          <div>
+            <input type="password" id="password" name="_password" class="form-control" placeholder="Contraseña" required="" />
+          </div>
+          <br>
+          <div>
+            <button type="submit" class="btn btn-secondary btn-lg btn-block btn-rounded text-uppercase waves-effect waves-light">Ingresar</button>
+          </div>
+
+          <div class="clearfix"></div>
+
+          <div class="separator">
+            <div class="clearfix"></div>
+            <br />
+            <div>
+              <p> Sistema de Tramites - <strong>ST</strong><br> ©2022</p>
+            </div>
+          </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block javascript %}
+{% endblock %}

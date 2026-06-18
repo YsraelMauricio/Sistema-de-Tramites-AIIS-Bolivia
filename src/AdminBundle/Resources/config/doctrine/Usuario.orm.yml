@@ -1,0 +1,141 @@
+AdminBundle\Entity\Usuario:
+    type: entity
+    table: usuario
+    indexes:
+        fk_ci_departamento:
+            columns:
+                - id_ci_departamento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        role:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+                comment: 'Rol del usuario dentro el sistema de información'
+        nombre:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'nombre del empleado'
+                default: 'NULL'
+        paterno:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'apellido paterno del empleado'
+                default: 'NULL'
+        materno:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'apellido materno del empleado'
+                default: 'NULL'
+        ci:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'cedula de identidad del empleado'
+                default: 'NULL'
+        foto:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'foto del usuario'
+                default: 'NULL'
+        gradoAcademico:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'ultimo grado academico del empleado'
+                default: 'NULL'
+            column: grado_academico
+        grupoSanguineo:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'tipo de sangre'
+                default: 'NULL'
+            column: grupo_sanguineo
+        email:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: "correo electronico del empleado \n"
+                default: 'NULL'
+        telefono:
+            type: string
+            nullable: true
+            length: 15
+            options:
+                fixed: false
+                comment: "numero teléfonico del empleado\n"
+                default: 'NULL'
+        usuario:
+            type: string
+            nullable: false
+            length: 50
+            options:
+                fixed: false
+                comment: 'usuario que tendra el empleado para ingresar al sistema'
+        password:
+            type: string
+            nullable: false
+            length: 255
+            options:
+                fixed: false
+                comment: 'contrase?a que tendra el usuario para ingresar al sistema'
+        direccion:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+                comment: 'dirección del empleado'
+                default: 'NULL'
+        observaciones:
+            type: string
+            nullable: true
+            length: 255
+            options:
+                fixed: false
+                comment: 'observaicones que se tengan del empleado'
+                default: 'NULL'
+    manyToOne:
+        idCiDepartamento:
+            targetEntity: Departamento
+            cascade: {  }
+            fetch: LAZY
+            mappedBy: null
+            inversedBy: null
+            joinColumns:
+                id_ci_departamento:
+                    referencedColumnName: id
+            orphanRemoval: false
+    lifecycleCallbacks: {  }

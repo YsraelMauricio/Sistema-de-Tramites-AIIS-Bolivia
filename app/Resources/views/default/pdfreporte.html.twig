@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:height="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BOLETA DE PAGO</title>
+<style type="text/css">
+<!--
+.blanco {
+    color: #OOOOOO;
+    text-align: center;
+}
+.textcentral {
+    text-align: center;
+}
+.centrear {
+    text-align: center;
+}
+.derecha {
+  text-align: right;
+}
+.izquierda {
+  text-align: left;
+}
+.espacio{
+  height:10px;
+}
+
+
+-->
+</style>
+{#<link href="{{ absolute_url(asset('bundles/bd/bootstrap/dist/css/bootstrap.min.css')) }}" rel="stylesheet">#}
+</head>
+
+<body>
+
+<table width="100%">
+  <tr>
+    <td width="100%" height="100%" bgcolor="white" class="centrear" style='border: inset 0pt'><img src="{{ absolute_url(asset('theme/plugins/images/tituloReporte.png')) }}" width="90%" height="10%" alt="logo" /></td>
+    {#<td colspan="4" bgcolor="#FFD433" class="centrear blanco">REPORTE PASANTE <strong>US</strong>FA<br> BOLIVIA </td>#}
+      {#<td colspan="1" width="13%" bgcolor="#FF9F33" class="blanco">No. {{ tGeneral.0.plcodigo }}</td>#}
+      {#<td></td>#}
+  </tr>
+  <tr class="espacio"></tr>
+</table>
+
+
+<table width="100%">
+  <tr bgcolor="#6495ed">
+    <td class="centrear" style="color: white"><strong>DETALLE</strong></td>
+  </tr>
+</table>
+
+<table width="100%" border="0">
+
+  <tr>
+    <td colspan="2" bgcolor="#EDF1F5"><strong>Empresa</strong></td>
+  </tr>
+  <tr>
+    <td colspan="2" >{{ datosSustitucion.0.empresa }}</td>
+  </tr>
+  <tr class="espacio"></tr>
+
+  <tr>
+    <td colspan="2" bgcolor="#EDF1F5"><strong>Problema Inicial</strong></td>
+  </tr>
+  <tr>
+    <td colspan="2" >{{ datosSustitucion.0.problema }}</td>
+  </tr>
+  <tr class="espacio"></tr>
+
+  <tr>
+    <td colspan="2" bgcolor="#EDF1F5"><strong>Trabajo Realizado</strong></td>
+  </tr>
+  <tr>
+    <td colspan="2" >{{ datosSustitucion.0.tramite }}</td>
+  </tr>
+  <tr class="espacio"></tr>
+
+</table>
+
+
+{% if materials %}
+  <table width="100%">
+    <tr bgcolor="#6495ed">
+      <td class="centrear" style="color: white"><strong>MATERIALES INSTALADOS/RETIRADOS</strong></td>
+    </tr>
+  </table>
+
+    <table width="100%" border="3" bordercolor="#EDF1F5">
+      <tr>
+        <td bgcolor="#EDF1F5" width="15%" class="centrear"><strong>No</strong></td>
+        <td bgcolor="#EDF1F5" width="40%" class="centrear"><strong>Descripción</strong></td>
+        <td bgcolor="#EDF1F5" width="15%" class="centrear"><strong>Cantidad</strong></td>
+      </tr>
+      {#<tr>#}
+        {#<td>Remuneración por Jornales</td>#}
+        {#<td width="10%">{{ tGeneral.0.plhasta|date('d-m-Y') }}</td>#}
+        {#<td width="10%">{{ tGeneral.0.plhasta|date('d-m-Y') }}</td>#}
+        {#<td class="derecha">{{ tGeneral.0.pagable|number_format(2, '.', ',') }}</td>#}
+      {#</tr>#}
+
+      {% set id = 0 %}
+      {#{% for entity in tGeneral %}#}
+        {#<tr>#}
+          {#<td>{{ entity.infechaing|date('d-m-Y') }}</td>#}
+          {#<td>{{ entity.tidescripcion }}</td>#}
+          {#<td class="derecha">{{ entity.inmonto|number_format(2, '.', ',') }}</td>#}
+
+        {#</tr>#}
+      {#{% endfor %}#}
+
+        {% for entity in materials %}
+            {% set id = id + 1 %}
+          <tr>
+            <td align="center">{{ id }}</td>
+            <td>{{ entity.descripcion|raw }}</td>
+            <td align="center">{{ entity.cantidad }}</td>
+          </tr>
+        {% endfor %}
+
+      {#<tr>#}
+        {#<td bgcolor="#EDF1F5" colspan="4" style="text-align:center;">NETO A PAGAR Bs. </td>#}
+        {#<td bgcolor="#EDF1F5" class="derecha">{{ tGeneral.0.liquido|number_format(2, '.', ',') }}</td>#}
+      {#</tr>#}
+      <tr class="espacio"></tr>
+    </table>
+{% endif %}
+
+<table width="100%">
+  <tr bgcolor="#6495ed">
+    <td class="centrear" style="color: white"><strong>EJECUCIÓN DEL SERVICIO</strong></td>
+  </tr>
+</table>
+
+<table width="100%">
+  <tr>
+    <td colspan="3" bgcolor="#EDF1F5"><strong>Nombre del Técnico</strong></td>
+    <td colspan="2" bgcolor="#EDF1F5"><strong>Fecha de Inicio</strong></td>
+    <td colspan="2" bgcolor="#EDF1F5"><strong>Fecha de Finalización</strong></td>
+  </tr>
+  <tr>
+    <td colspan="3" >{{ datosSustitucion.0.tecnico }}</td>
+    <td colspan="3" >{{ datosSustitucion.0.fechaInicio|date('d-m-Y H:i') }}</td>
+    <td colspan="2" >{{ datosSustitucion.0.fechaFin|date('d-m-Y  H:i') }}</td>
+  </tr>
+
+  <tr class="espacio"></tr>
+</table>
+
+
+  <br><br>
+  <table width="100%" border="0" bordercolor="#EDF1F5">
+    <tr>
+      <td width="100%" height="100%" bgcolor="white" class="izquierda" style='border: inset 0pt'><img src="{{ absolute_url(asset(archivo)) }}" width="auto" height="25%" alt="logo" /></td>
+      <td width="100%" class="derecha"><strong>Fecha: {{ hoy }}</strong></td>
+    </tr>
+  </table>
+
+<br><br><br><br>
+
+{#<table width="100%" border="0" bordercolor="#EDF1F5">#}
+  {#<tr>#}
+    {#<td width="50%" class="centrear"><strong>Recibí Conforme</strong></td>#}
+    {#<td width="50%" class="centrear"><strong>Jefe Dpto. Adm. y Fin.</strong></td>#}
+  {#</tr>#}
+  {#<tr>#}
+    {#<td class="centrear">{{ tGeneral.0.nombre }}</td>#}
+    {#<td></td>#}
+  {#</tr>#}
+{#</table>#}
+
+
+  <br><br><br><br>
+  <table width="100%">
+    <tr bgcolor="#FFD433">
+      <td class="centrear"><strong>AIIS </strong>Bolivia  2020 - Sistema de <strong>SOPORTE PARA SERVICIO</strong></td>
+    </tr>
+  </table>
+
+</body>
+</html>

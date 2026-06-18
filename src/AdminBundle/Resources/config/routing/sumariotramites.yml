@@ -1,0 +1,4 @@
+sumariotramites_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Sumariotramites:index" }
+    methods:  GET

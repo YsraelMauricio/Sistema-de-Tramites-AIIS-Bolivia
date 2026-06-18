@@ -1,0 +1,24 @@
+area_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Area:index" }
+    methods:  GET
+
+area_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Area:show" }
+    methods:  GET
+
+area_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Area:new" }
+    methods:  [GET, POST]
+
+area_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Area:edit" }
+    methods:  [GET, POST]
+
+area_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Area:delete" }
+    methods:  DELETE

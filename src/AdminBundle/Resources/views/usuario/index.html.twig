@@ -1,0 +1,104 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Lista de Usuarios  {% endblock %}
+{% block contenido %}
+
+
+
+
+<div class="clearfix"></div>
+<!-- Inicio tabla dinamica -->
+
+    <div class="x_content">
+      <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+            {% if message == 'El registro no se puede borrar porque tiene registros activos' %}
+                <div class="alert alert-danger alert-dismissible fade in" role="alert">
+            {% else %}
+                <div class="alert alert-success alert-dismissible fade in" role="alert">
+            {% endif %}
+
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
+            <!-- mensaje de guardado correcto -->
+            <div>{{ message }}</div>
+        </div>
+        {% endfor %}
+      <!-- fin letrero flash de guardado correctamente -->
+    </div>
+
+   <DIV> <br>
+      <ul>
+        <a href="{{ path('usuario_new') }}" class="btn btn-default btn-rounded"><i class="fa fa-child m-right-xs"></i> Nuevo Usuario</a>
+        {# <a href="{{ path('usuario_newcliente') }}" class="btn btn-default btn-rounded"><i class="fa fa-child m-right-xs"></i> Nuevo Cliente</a> #}
+      </ul>
+    </DIV> 
+<div class="clearfix"></div>
+                <!-- /row -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="white-box">
+            <h3 class="box-title m-b-0">Administración de Usuario</h3>
+            <p class="text-muted m-b-30">Se tienen los datos de todos los usuarios del sistema</p>
+            <div class="table-responsive">
+<!-- Fin tabla dinamica -->
+
+        <!-- Inicio de la Tabla -->
+        <table id="myTable" class="table table-striped">
+          <thead>
+            <tr>
+                <th>Nº</th>
+                {# <th>Id</th> #}
+                <th>Rol</th>
+                <th>Nombre</th>
+                <th>Paterno</th>
+                <th>Materno</th>
+                <th>Accción</th>
+            </tr>
+            </thead>
+            <tbody>
+                        {% set c = 0 %}
+
+            {% for usuario in usuarios %}
+                        {% set c = c + 1 %}
+            <tr>
+                <td>{{ c }}</td>
+                {# <td><a href="{{ path('usuario_show', { 'id': usuario.id }) }}">{{ usuario.id }}</a></td> #}
+                <td>{{ usuario.role }}</td>
+                <td>{{ usuario.nombre }}</td>
+                <td>{{ usuario.paterno }}</td>
+                <td>{{ usuario.materno }}</td>
+                <td>
+                  <a href="{{ path('usuario_show', { 'id': usuario.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-file-excel-o"></i> Ver </a>
+                 <a href="{{ path('usuario_edit', { 'id': usuario.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-edit"></i> Editar </a>
+                </td>
+                </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+          <!-- Fin de la Tabla -->
+          </div>
+
+      </div>
+  </div>
+</div>
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+
+    <script>
+        $(document).ready(function () {
+            // debugger;
+            $('#myTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+//                        { extend: 'copy', text: 'Copiar' },
+                    { extend: 'excel', text: 'Exportar' },
+                    { extend: 'print', text: 'Imprimir' }
+                ]
+            });
+        });
+    </script>
+
+{% endblock %}

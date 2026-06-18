@@ -1,0 +1,190 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Requisitos de los tramites {% endblock %}
+{% block contenido %}
+    <div class="clearfix"></div>
+    <!-- Inicio tabla dinamica -->
+
+    <div class="x_content">
+        <!-- inicio letrero flash de guardado correctamente -->
+        {% for message in app.session.flashbag().get('status') %}
+            <div class="alert alert-success alert-dismissible fade in" role="alert">
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span>
+                </button>
+                <!-- mensaje de guardado correcto -->
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+        <!-- fin letrero flash de guardado correctamente -->
+    </div>
+
+   <DIV> <br>
+      <ul>
+        <a href="{{ path('solicitud_new') }}" class="btn btn-default btn-rounded"><i class="fa fa-child m-right-xs"></i> Nueva Solicitud</a>
+        {# <a href="{{ path('usuario_newcliente') }}" class="btn btn-default btn-rounded"><i class="fa fa-child m-right-xs"></i> Nuevo Cliente</a> #}
+      </ul>
+    </DIV> 
+<style>
+.category-filter
+{
+    float: right;
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+</style>    
+<div class="clearfix"></div>
+    <!-- /row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="white-box">
+                <h3 class="box-title m-b-0">Lista de solicitudes</h3>
+                <p class="text-muted m-b-30">Solicitudes de tramites</p>
+
+                <div class="table-responsive">
+                    <!-- Fin tabla dinamica -->
+
+                <div class="category-filter">
+                    <select id="categoryFilter" class="form-control">
+                        <option value="">--- Seleccionar trámite ---</option>
+                        {% for tramite in Tramites %}
+                        <option value="{{tramite.nombre}}">{{tramite.nombre}}</option>
+                        {% endfor %}
+                    </select>
+                    </div>
+                    <!-- Set up the datatable -->
+                    <table class="table" id="filterTable">
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            {# <th>Id</th> #}
+                            <th>Cliente</th>
+                            <th>Descripcion</th>
+                            <th>Tramite</th>
+                            <th>Fecha <br>de inicio</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set c = 0 %}
+                        {% for solicitud in Solicitudes %}
+                        {% set c = c + 1 %}
+                            <tr>
+                                <td>{{ c }}</td>
+                                {# <td>{{ solicitud.id }}</td> #}
+                                <td>{{ solicitud.cliente }}</td>
+                                <td>{{ solicitud.descripcion }}</td>
+                                <td>{{ solicitud.idTramite.nombre }}</td>
+                                <td>{{ solicitud.fecha|date("d-m-Y") }}</td>
+                                <td>
+                                <a href="{{ path('solicitud_show', { 'id': solicitud.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-file-excel-o"></i> Ver </a>
+{% if is_granted('ROLE_ADMIN') or is_granted('ROLE_TRAMITADOR') %}                                      
+                                <a href="{{ path('solicitud_edit', { 'id': solicitud.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-edit"></i> Editar </a>
+{% endif %}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                    </tbody>
+                    </table>
+
+
+
+
+                    {# <table id="myTable" class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Detalle</th>
+                            <th>Cantidad</th>
+                            <th>Tramite</th>
+                            <th>Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for requisito in Requisitos %}
+
+                            <tr>
+                                <td>{{ requisito.id }}</td>
+                                <td>{{ requisito.detalle }}</td>
+                                <td>{{ requisito.cantidad }}</td>
+                                <td>{{ requisito.idTramite.nombre }}</td>
+                                <td>
+                                <a href="{{ path('requisito_show', { 'id': requisito.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-file-excel-o"></i> Ver </a>
+                                <a href="{{ path('requisito_edit', { 'id': requisito.id }) }}" class="btn btn-default btn-rounded"><i class="fa fa-edit"></i> Editar </a>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+                        </tbody>
+                    </table> #}
+                    <!-- Fin de la Tabla -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+
+    <script>   
+        {# $(document).ready(function () {
+            // debugger;
+            $('#myTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                },
+                dom: 'Bfrtip',
+                buttons: [
+//                        { extend: 'copy', text: 'Copiar' },
+                    { extend: 'excel', text: 'Exportar' },
+                    { extend: 'print', text: 'Imprimir' }
+                ]
+            });
+        }); #}
+
+    $(function () {
+      $("#filterTable").dataTable({
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+        },
+        "searching": true
+      });
+      //Get a reference to the new datatable
+      var table = $('#filterTable').DataTable();
+      //Take the category filter drop down and append it to the datatables_filter div. 
+      //You can use this same idea to move the filter anywhere withing the datatable that you want.
+      $("#filterTable_filter.dataTables_filter").append($("#categoryFilter"));
+      
+      //Get the column index for the Category column to be used in the method below ($.fn.dataTable.ext.search.push)
+      //This tells datatables what column to filter on when a user selects a value from the dropdown.
+      //It's important that the text used here (Category) is the same for used in the header of the column to filter
+      var categoryIndex = 0;
+      $("#filterTable th").each(function (i) {
+        if ($($(this)).html() == "Tramite") {
+          categoryIndex = i; return false;
+        }
+      });
+      //Use the built in datatables API to filter the existing rows by the Category column
+      $.fn.dataTable.ext.search.push(
+        function (settings, data, dataIndex) {
+          var selectedItem = $('#categoryFilter').val()
+          var category = data[categoryIndex];
+          console.log(selectedItem);
+          if (selectedItem === "" || category.includes(selectedItem)) {
+            return true;
+          }
+          return false;
+        }
+      );
+      //Set the change event for the Category Filter dropdown to redraw the datatable each time
+      //a user selects a new filter.
+      $("#categoryFilter").change(function (e) {
+        table.draw();
+      });
+      table.draw();
+    });
+
+    </script>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+AdminBundle\Entity\Departamento:
+    type: entity
+    table: departamento
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'nombre del departamento'
+                default: 'NULL'
+        sigla:
+            type: string
+            nullable: true
+            length: 50
+            options:
+                fixed: false
+                comment: 'abreviación del departamento '
+                default: '''NULL'''
+        observaciones:
+            type: string
+            nullable: true
+            length: 200
+            options:
+                fixed: false
+                default: 'NULL'
+    lifecycleCallbacks: {  }

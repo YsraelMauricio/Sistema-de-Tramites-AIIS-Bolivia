@@ -1,0 +1,15 @@
+admin_solicitud:
+    resource: "@AdminBundle/Controller/SolicitudController.php"
+    type:     annotation
+
+admin:
+    resource: "@AdminBundle/Resources/config/routing.yml"
+    prefix:   /
+
+admin_usuario:
+    resource: "@AdminBundle/Resources/config/routing/usuario.yml"
+    prefix:   /usuario
+
+app:
+    resource: "@AppBundle/Controller/"
+    type:     annotation

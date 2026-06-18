@@ -1,0 +1,123 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Nuevo Pasos del tramite  {% endblock %}
+{% block contenido %}
+<!-- Comienzo de la pagina -->
+<div class="center_col" role="main"> <br>
+
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="white-box panel panel-default">
+          <div class="x_title">
+            <h3 class="box-title m-b-0">Nuevo Pasos del tramite </h3>
+            <p class="text-muted m-b-30 font-13"> Nueva Pasos del tramite </p>
+          </div>
+        <div class="x_content">
+<!-- inicio formulario -->
+    {{ form_start(form, {'attr' : {'novalidate':'novalidate' } }) }}
+    <div id="demo-form2" class="col-md-12 form-horizontal panel">
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Nombre: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.nombre) }}
+            <span class="text-danger">{{ form_errors(form.nombre) }}</span>
+          </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Plazo: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.plazo) }}
+            <span class="text-danger">{{ form_errors(form.plazo) }}</span>
+          </div>
+      </div>
+
+      {# <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Nº de paso: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.prioridad) }}
+            <span class="text-danger">{{ form_errors(form.prioridad) }}</span>
+          </div>
+      </div> #}
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Tramite: </label>
+        <div class="col-sm-6">
+          {{ form_widget(form.idTramite) }}
+          <span class="text-danger">{{ form_errors(form.idTramite) }}</span>
+        </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Area: </label>
+        <div class="col-sm-6">
+          {{ form_widget(form.idArea) }}
+          <span class="text-danger">{{ form_errors(form.idArea) }}</span>
+        </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Requisito(s): </label>
+        <div class="col-sm-6">
+          {{ form_widget(form.requisito) }}
+          <span class="text-danger">{{ form_errors(form.requisito) }}</span>
+        </div>
+      </div>
+
+      <!-- inicio botones -->
+      <div class="form-group">
+        <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+          <button class="btn btn-default btn-rounded" type="button">
+            <a href="{{ path('paso_index') }}">Principal </a>
+          </button>
+        <!-- inicio boton de guardado -->
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+        <!-- fin boton de guardado -->
+        </div>
+      </div>
+      <!-- fin botones -->
+
+
+    </div>
+    {{ form_end(form) }}
+    <!-- fin formulario -->
+
+<script src="{{ asset('js/jquery-3.6.1.js') }}"></script>
+
+<script>
+
+var $tramite = $('#adminbundle_Paso_idTramite');
+// When tramite gets selected ...
+$tramite.change(function() {
+  // ... retrieve the corresponding form.
+  var $form = $(this).closest('form');
+  // Simulate form data, but only include the selected tramite value.
+  var data = {};
+  data[$tramite.attr('nombre')] = $tramite.val();
+  // Submit data via AJAX to the form's action path.
+  $.ajax({
+    url : $form.attr('action'),
+    type: $form.attr('method'),
+    data : data,
+    success: function(html) {
+      console.log(html);
+      // Replace current requisito field ...
+      $('#adminbundle_Paso_idRequisito').replaceWith(
+        // ... with the returned one from the AJAX response.
+        $(html).find('#adminbundle_Paso_idRequisito')
+      );
+      // Requisito field now displays the appropriate requisitos.
+    }
+  });
+});
+</script>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+tramite_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Tramite:index" }
+    methods:  GET
+
+tramite_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Tramite:show" }
+    methods:  GET
+
+tramite_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Tramite:new" }
+    methods:  [GET, POST]
+
+tramite_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Tramite:edit" }
+    methods:  [GET, POST]
+
+tramite_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Tramite:delete" }
+    methods:  DELETE

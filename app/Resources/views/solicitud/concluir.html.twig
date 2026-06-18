@@ -1,0 +1,90 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Nueva Pieza o Equipo  {% endblock %}
+{% block contenido %}
+<!-- Comienzo de la pagina -->
+  <div class="center_col" role="main"> <br>
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="white-box panel panel-default">
+          <div class="x_title">
+            <h3 class="box-title m-b-0">Nueva Pieza o Equipo </h3>
+            <p class="text-muted m-b-30 font-13"> Nuevo Pieza o equipo en el almacen de la empresa</p>
+          </div>
+          <div class="x_content">
+            <!-- inicio formulario -->
+            {{ form_start(form, {'attr' : {'novalidate':'novalidate' } }) }}
+            <div id="demo-form2" class="col-md-12 form-horizontal panel">
+
+              <div class="form-group has-feedback">
+                <label for="inputEmail3" class="col-sm-3 control-label">Empresa: </label>
+                <div class="col-sm-6">
+                  {{ solicitud.idEmpresa.nombre }}
+                </div>
+              </div>
+
+              <div class="form-group has-feedback">
+                <label for="inputEmail3" class="col-sm-3 control-label">Responsable Empresa: </label>
+                <div class="col-sm-6">
+                  {{ solicitud.idRespempresa }}
+                </div>
+              </div>
+
+              <div class="form-group has-feedback">
+                <label for="inputEmail3" class="col-sm-3 control-label">Tramite: </label>
+                <div class="col-sm-6">
+                  {{ solicitud.descripcion }}
+                </div>
+              </div>
+
+              <div class="form-group has-feedback">
+                <label for="inputEmail3" class="col-sm-3 control-label">Motivo de Disconformidad: </label>
+                <div class="col-sm-6">
+                  {{ form_widget(form.observacionCliente) }}
+                  <span class="text-danger">{{ form_errors(form.observacionCliente) }}</span>
+                  {% if ((mimensaje is defined) and (mimensaje is not null)) %}
+                    <span class="text-danger">{{ mimensaje }}</span>
+                  {% endif %}
+                </div>
+              </div>
+
+
+              <!-- inicio botones -->
+              <div class="form-group">
+                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                  <button class="btn btn-default btn-rounded" type="button">
+                    <a href="{{ path('sustitucion_index') }}">Principal </a>
+                  </button>
+                  <!-- inicio boton de guardado -->
+                  {{ form_widget(form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+                  <!-- fin boton de guardado -->
+                </div>
+              </div>
+              <!-- fin botones -->
+            </div>
+
+            {{ form_end(form) }}
+
+            <!-- fin formulario -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    function controlnum(e) {
+      tecla = (document.all) ? e.keyCode : e.which;
+      if (tecla==8) return true; // para la tecla de retroseso
+      else if (tecla==0||tecla==9)  return true; //<-- PARA EL TABULADOR-> su keyCode es 9 pero en tecla se esta transformando a 0 asi que porsiacaso los dos
+      //patron =/^\d{0,8}(\.\d{0,3})?$/;// -> solo letras
+      patron =/[0-9\.\-\s]/;// -> solo numeros
+      te = String.fromCharCode(tecla);
+      return patron.test(te);
+    }
+  </script>
+
+{% endblock %}

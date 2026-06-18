@@ -1,0 +1,99 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Nueva Solicitud {% endblock %}
+{% block contenido %}
+    <!-- Comienzo de la pagina -->
+    <div class="center_col" role="main"> <br>
+
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="white-box panel panel-default">
+                    <div class="x_title">
+                        <h3 class="box-title m-b-0">Nueva Solicitud </h3>
+                        <p class="text-muted m-b-30 font-13"> Nueva Solicitud para el Sistema </p>
+                    </div>
+                    <div class="x_content">
+                        <!-- inicio formulario -->
+                        {{ form_start(form, {'enctype':'multipart/form-data', 'attr' : {'novalidate':'novalidate' } }) }}
+                        <div id="demo-form2" class="col-md-12 form-horizontal panel">
+
+                            <div class="item form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Empresa: </label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    {{ form_widget(form.idEmpresa) }}
+                                    <span class="text-danger">{{ form_errors(form.idEmpresa) }}</span>
+                                </div>
+                            </div>
+
+                            <div class="item form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Representante/Cliente: </label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    {{ form_widget(form.idRespempresa) }}
+                                    <span class="text-danger">{{ form_errors(form.idRespempresa) }}</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group has-feedback">
+                                <label for="inputEmail3" class="col-sm-3 control-label">Descripción del Tramite</label>
+                                <div class="col-sm-6">
+                                    {{ form_widget(form.descripcion) }}
+                                    <span class="text-danger">{{ form_errors(form.descripcion) }}</span>
+                                </div>
+                            </div>
+
+                            <div class="item form-group">
+                                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Fecha Inicio del Tramite: </label>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    {{ form_widget(form.fechaProblema) }}
+                                    <span class="text-danger">{{ form_errors(form.fechaProblema) }}</span>
+                                </div>
+                            </div>
+
+
+                            <!-- inicio botones -->
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+                                    <button class="btn btn-default btn-rounded" type="button">
+                                        <a href="{{ path('solicitud_index') }}">Principal </a>
+                                    </button>
+                                    <!-- inicio boton de guardado -->
+                                    {{ form_widget(form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+                                    <!-- fin boton de guardado -->
+                                </div>
+                            </div>
+                            <!-- fin botones -->
+
+                        </div>
+
+                        {{ form_end(form) }}
+
+                        <!-- fin formulario -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+
+
+
+{#{% extends 'base.html.twig' %}#}
+
+{#{% block body %}#}
+{#    <h1>Solicitud creation</h1>#}
+
+{#    {{ form_start(form) }}#}
+{#        {{ form_widget(form) }}#}
+{#        <input type="submit" value="Create" />#}
+{#    {{ form_end(form) }}#}
+
+{#    <ul>#}
+{#        <li>#}
+{#            <a href="{{ path('solicitud_index') }}">Back to the list</a>#}
+{#        </li>#}
+{#    </ul>#}
+{#{% endblock %}#}

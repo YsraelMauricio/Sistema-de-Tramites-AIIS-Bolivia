@@ -1,0 +1,23 @@
+AdminBundle\Entity\Area:
+    type: entity
+    table: area
+    id:
+        id:
+            type: integer
+            nullable: false
+            options:
+                unsigned: false
+                comment: 'llave primaria'
+            id: true
+            generator:
+                strategy: IDENTITY
+    fields:
+        nombre:
+            type: string
+            nullable: true
+            length: 100
+            options:
+                fixed: false
+                comment: 'nombre del area'
+                default: 'NULL'
+    lifecycleCallbacks: {  }

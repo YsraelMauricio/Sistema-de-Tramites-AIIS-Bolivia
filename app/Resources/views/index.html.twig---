@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('theme/plugins/images/favicon.png') }}">
+    <title> {% block titulo %}SISTESIS {% endblock %}</title>
+{% block scripts %}
+{% endblock %}    
+    <!-- Bootstrap Core CSS -->
+    <link href="{{ asset('theme/plantilla/bootstrap/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('theme/plugins/bower_components/datatables/jquery.dataTables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.datatables.net/buttons/1.2.2/css/buttons.dataTables.min.css" rel="stylesheet" type="text/css" />
+    <!-- Menu CSS -->
+    <link href="{{ asset('theme/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.css') }}" rel="stylesheet">
+    <!-- wysihtml5 CSS -->
+    <link rel="stylesheet" href="{{ asset('theme/plugins/bower_components/html5-editor/bootstrap-wysihtml5.css') }}" />
+    <link rel="stylesheet" href="{{ asset('theme/plugins/bower_components/x-editable/dist/inputs-ext/wysihtml5/bootstrap-wysihtml5-0.0.2/wysiwyg-color.css') }}" />
+    <!-- toast CSS -->
+    <link href="{{ asset('theme/plugins/bower_components/toast-master/css/jquery.toast.css') }}" rel="stylesheet">
+    <!-- morris CSS -->
+   {# <link href="{{ asset('theme/plugins/bower_components/morrisjs/morris.css" rel="stylesheet') }}">#}
+    <!-- chartist CSS -->
+    <link href="{{ asset('theme/plugins/bower_components/chartist-js/dist/chartist.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('theme/plugins/bower_components/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}" rel="stylesheet">
+    <!-- Calendar CSS -->
+    <link href="{{ asset('theme/plugins/bower_components/calendar/dist/fullcalendar.css') }}" rel="stylesheet" />
+    <!-- animation CSS -->
+    <link href="{{ asset('theme/plantilla/css/animate.css') }}" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ asset('theme/plantilla/css/style.css') }}" rel="stylesheet">
+    <!-- color CSS -->
+    <link href="{{ asset('theme/plantilla/css/colors/megna-dark.css') }}" id="theme" rel="stylesheet">
+    <!-- Page plugins css -->
+    <link href="{{ asset('theme/plugins/bower_components/clockpicker/dist/jquery-clockpicker.min.css') }}" rel="stylesheet">
+    <!-- Color picker plugins css -->
+    <link href="{{ asset('theme/plugins/bower_components/jquery-asColorPicker-master/css/asColorPicker.css') }}" rel="stylesheet">
+    <!-- Date picker plugins css -->
+    <link href="{{ asset('theme/plugins/bower_components/bootstrap-datepicker/bootstrap-datepicker.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- Daterange picker plugins css -->
+    <link href="{{ asset('theme/plugins/bower_components/timepicker/bootstrap-timepicker.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('theme/plugins/bower_components/bootstrap-daterangepicker/daterangepicker.css') }}" rel="stylesheet">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+<![endif]-->
+
+
+{#    CAMBIA EL COLOR DE LOS BOTONES EXCEL IMPRIMIR DEL DATATABLE#}
+    <style>
+        .dt-buttons a:nth-child(1){
+            background-color: black;
+        }
+        .dt-buttons a:nth-child(2){
+            background-color: black;
+        }
+        .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+            background-color: black !important;
+        }
+    </style>
+
+</head>
+
+<body class="fix-header">
+    <!-- ============================================================== -->
+    <!-- Preloader -->
+    <!-- ============================================================== -->
+    <div class="preloader">
+        <svg class="circular" viewBox="25 25 50 50">
+            <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" />
+        </svg>
+    </div>
+    <!-- ============================================================== -->
+    <!-- Wrapper -->
+    <!-- ============================================================== -->
+    <div id="wrapper">
+        <!-- ============================================================== -->
+        <!-- Topbar header - style you can find in pages.scss -->
+        <!-- ============================================================== -->
+        <nav class="navbar navbar-default navbar-static-top m-b-0">
+            <div class="navbar-header">
+                <div class="top-left-part">
+                    <!-- Logo -->
+                    <a class="logo" href="{{ path('admin_homepage') }}">
+                        <!-- Logo icon image, you can use font-icon also --><b>
+                        <!--This is dark logo icon-->
+                        <img src="{{ asset('theme/plugins/images/admin-logo-dark.png') }}" alt="home" class="dark-logo" />
+                        <!--This is light logo icon-->
+                        <img src="{{ asset('theme/plugins/images/admin-logo-dark.png') }}" alt="home" class="light-logo" />
+                     </b>
+                        <!-- Logo text image you can use text also --><span class="hidden-xs">
+                        <!--This is dark logo text-->
+                        <img src="{{ asset('theme/plugins/images/admin-text-dark.png') }}" alt="home" class="dark-logo" />
+                        <!--This is light logo text-->
+                        <img src="{{ asset('theme/plugins/images/admin-text-dark.png') }}" alt="home" class="light-logo" />
+                     </span> </a>
+                </div>
+                <!-- /Logo -->
+                <!-- Search input and Toggle icon -->
+                <ul class="nav navbar-top-links navbar-left">
+                    <li><a href="javascript:void(0)" class="open-close waves-effect waves-light"><i class="ti-menu"></i></a></li>
+                    <!-- .Megamenu -->
+{#                    <li class="mega-dropdown"> <a class="dropdown-toggle waves-effect waves-light" data-toggle="dropdown" href="#"><span class="hidden-xs">Acceso Rapido</span> <i class="icon-options-vertical"></i></a>#}
+{#                        <ul class="dropdown-menu mega-dropdown-menu animated bounceInDown">#}
+{#                            <li class="col-sm-3">#}
+{#                                <ul>#}
+{#                                    <li class="dropdown-header">Forms Elements</li>#}
+{#                                    <li><a href="form-basic.html">Basic Forms</a></li>#}
+{#                                    <li><a href="form-layout.html">Form Layout</a></li>#}
+{#                                    <li><a href="form-advanced.html">Form Addons</a></li>#}
+{#                                    <li><a href="form-material-elements.html">Form Material</a></li>#}
+{#                                    <li><a href="form-float-input.html">Form Float Input</a></li>#}
+{#                                    <li><a href="form-upload.html">File Upload</a></li>#}
+{#                                    <li><a href="form-mask.html">Form Mask</a></li>#}
+{#                                    <li><a href="form-img-cropper.html">Image Cropping</a></li>#}
+{#                                    <li><a href="form-validation.html">Form Validation</a></li>#}
+{#                                </ul>#}
+{#                            </li>#}
+{#                            <li class="col-sm-3">#}
+{#                                <ul>#}
+{#                                    <li class="dropdown-header">Advance Forms</li>#}
+{#                                    <li><a href="form-dropzone.html">File Dropzone</a></li>#}
+{#                                    <li><a href="form-pickers.html">Form-pickers</a></li>#}
+{#                                    <li><a href="form-wizard.html">Form-wizards</a></li>#}
+{#                                    <li><a href="form-typehead.html">Typehead</a></li>#}
+{#                                    <li><a href="form-xeditable.html">X-editable</a></li>#}
+{#                                    <li><a href="form-summernote.html">Summernote</a></li>#}
+{#                                    <li><a href="form-bootstrap-wysihtml5.html">Bootstrap wysihtml5</a></li>#}
+{#                                    <li><a href="form-tinymce-wysihtml5.html">Tinymce wysihtml5</a></li>#}
+{#                                </ul>#}
+{#                            </li>#}
+{#                            <li class="col-sm-3">#}
+{#                                <ul>#}
+{#                                    <li class="dropdown-header">Table Example</li>#}
+{#                                    <li><a href="basic-table.html">Basic Tables</a></li>#}
+{#                                    <li><a href="table-layouts.html">Table Layouts</a></li>#}
+{#                                    <li><a href="data-table.html">Data Table</a></li>#}
+{#                                    <li><a href="bootstrap-tables.html">Bootstrap Tables</a></li>#}
+{#                                    <li><a href="responsive-tables.html">Responsive Tables</a></li>#}
+{#                                    <li><a href="editable-tables.html">Editable Tables</a></li>#}
+{#                                    <li><a href="foo-tables.html">FooTables</a></li>#}
+{#                                    <li><a href="jsgrid.html">JsGrid Tables</a></li>#}
+{#                                </ul>#}
+{#                            </li>#}
+{#                            <li class="col-sm-3">#}
+{#                                <ul>#}
+{#                                    <li class="dropdown-header">Charts</li>#}
+{#                                    <li> <a href="flot.html">Flot Charts</a> </li>#}
+{#                                    <li><a href="morris-chart.html">Morris Chart</a></li>#}
+{#                                    <li><a href="chart-js.html">Chart-js</a></li>#}
+{#                                    <li><a href="peity-chart.html">Peity Charts</a></li>#}
+{#                                    <li><a href="knob-chart.html">Knob Charts</a></li>#}
+{#                                    <li><a href="sparkline-chart.html">Sparkline charts</a></li>#}
+{#                                    <li><a href="extra-charts.html">Extra Charts</a></li>#}
+{#                                </ul>#}
+{#                            </li>#}
+{#                        </ul>#}
+{#                    </li>#}
+                    <!-- /.Megamenu -->
+                </ul>
+
+            </div>
+        </nav>
+        <!-- End Top Navigation -->
+        <!-- ============================================================== -->
+        <!-- Left Sidebar - style you can find in sidebar.scss  -->
+        <!-- ============================================================== -->
+        <div class="navbar-default sidebar" role="navigation">
+            <div class="sidebar-nav slimscrollsidebar">
+                <div class="sidebar-head">
+                    <h3><span class="fa-fw open-close"><i class="ti-close ti-menu"></i></span> <span class="hide-menu">Navigation</span></h3> </div>
+                <ul class="nav" id="side-menu">
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                                <li> <a href="{{ path('usuario_index') }}"><i class="fa fa-user">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Usuarios registrados</span></a> </li>
+                                <li> <a href="{{ path('tramite_index') }}"><i class="fa fa-sticky-note-o">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Nuevo Tramite</span></a> </li>
+                                <li> <a href="{{ path('requisito_index') }}"><i class="fa fa-hand-pointer-o">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Requisitos de Tramites</span></a> </li>
+                                <li> <a href="{{ path('Paso_index') }}"><i class=" fa fa-check-square-o">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Pasos del Tramite</span></a> </li>
+                    {% endif %}
+                                <li> <a href="{{ path('solicitud_index') }}"><i class=" fa fa-edit">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Solicitud de tramite</span></a> </li>
+                                <li> <a href="{{ path('seguimiento_index') }}"><i class=" fa fa-eye">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Seguimiento de Tramites</span></a> </li>
+                                <li> <a href="{{ path('tramitesfinalizados_index') }}"><i class=" fa fa-flag-checkered">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Tramites finalizados</span></a> </li>
+                    {% if is_granted('ROLE_ADMIN') %}                                
+                                <li> <a href="{{ path('sumariotramites_index') }}"><i class="fa fa-table">&nbsp;&nbsp;&nbsp;</i><span class="hide-menu">Sumario de Tramites</span></a> </li>
+                    {% endif %}
+                </ul>
+
+            </div>
+             <!-- ============================================================== -->
+             <!-- IMPORTANTE. no tocar se descofigura todo el tema -->
+          {#  <span id="morris-area-chart2">1</span> #}
+            <!-- ============================================================== -->
+        </div>
+        <!-- ============================================================== -->
+        <!-- fin del menu lateral -->
+        <!-- ============================================================== -->
+        <div id="page-wrapper">
+
+            <div class="container-fluid">
+
+                    <!-- col-md-3 -->
+                                      
+                    <!-- /col-md-3 -->
+        
+                <!-- /.row -->
+                <!-- ============================================================== -->
+                <!-- contenido de las ventanas -->
+                <!-- ============================================================== -->
+                <div class="row">
+                            
+                    {% block contenido %}
+
+                    {% endblock %}
+
+                </div>
+            <!-- /.container-fluid -->
+            <footer class="footer text-center"> 2022 &copy; Sistema de soporte para tramitaciones </footer>
+        </div>
+        <!-- ============================================================== -->
+        <!-- fin del contenido de las paginas-->
+        <!-- ============================================================== -->
+    </div>
+    </div>
+    <!-- ============================================================== -->
+    <!-- All Jquery -->
+    <!-- ============================================================== -->
+{#    <script>#}
+{#    $(document).ready(function() {#}
+{#        $('.js-datepicker').datepicker({#}
+{#            format: 'dd-mm-yyyy'#}
+{#        });#}
+{#    });#}
+{#    </script>#}
+    {% block javascripts %}
+        <script>
+
+        </script>
+
+    <script src="{{ asset('theme/plugins/bower_components/jquery/dist/jquery.min.js') }}"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="{{ asset('theme/plantilla/bootstrap/dist/js/bootstrap.min.js') }}"></script>
+    <!-- Menu Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/sidebar-nav/dist/sidebar-nav.min.js') }}"></script>
+    <script src="{{ asset('theme/plantilla/js/jquery.PrintArea.js') }}" type="text/JavaScript"></script>
+    <!--slimscroll JavaScript -->
+    <script src="{{ asset('theme/plantilla/js/jquery.slimscroll.js') }}"></script>
+    <!--Wave Effects -->
+    <script src="{{ asset('theme/plantilla/js/waves.js') }}"></script>
+    <!--Counter js -->
+    <script src="{{ asset('theme/plugins/bower_components/waypoints/lib/jquery.waypoints.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/counterup/jquery.counterup.min.js') }}"></script>
+    <!--Morris JavaScript -->
+   {# <script src="{{ asset('theme/plugins/bower_components/raphael/raphael-min.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/morrisjs/morris.js') }}"></script>#}
+    <!-- chartist chart -->
+    <script src="{{ asset('theme/plugins/bower_components/chartist-js/dist/chartist.min.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}"></script>
+    <!-- Calendar JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/moment/moment.js') }}"></script>
+    <script src='{{ asset('theme/plugins/bower_components/calendar/dist/fullcalendar.min.js') }}'></script>
+    <script src="{{ asset('theme/plugins/bower_components/calendar/dist/cal-init.js') }}"></script>
+    <!-- Custom Theme JavaScript -->
+    <script src="{{ asset('theme/plantilla/js/custom.min.js') }}"></script>
+    <script src="{{ asset('theme/plantilla/js/jasny-bootstrap.js') }}"></script>
+   {# <script src="{{ asset('theme/plantilla/js/dashboard1.js') }}"></script> #}
+    <script src="{{ asset('theme/plugins/bower_components/datatables/jquery.dataTables.min.js') }}"></script>
+    <!-- Custom tab JavaScript -->
+    <script src="{{ asset('theme/plantilla/js/cbpFWTabs.js') }}"></script>
+    <!-- Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/moment/moment.js') }}"></script>
+    <!-- Clock Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/clockpicker/dist/jquery-clockpicker.min.js') }}"></script>
+    <!-- Color Picker Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/jquery-asColorPicker-master/libs/jquery-asColor.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/jquery-asColorPicker-master/libs/jquery-asGradient.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/jquery-asColorPicker-master/dist/jquery-asColorPicker.min.js') }}"></script>
+    <!-- Date Picker Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/bootstrap-datepicker/bootstrap-datepicker.min.js') }}"></script>
+    <!-- Date range Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/timepicker/bootstrap-timepicker.min.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/bootstrap-daterangepicker/daterangepicker.js') }}"></script>
+    <!-- start - This is for export functionality only -->
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+    <!-- end - This is for export functionality only -->
+    <!-- wysuhtml5 Plugin JavaScript -->
+    <script src="{{ asset('theme/plugins/bower_components/html5-editor/wysihtml5-0.3.0.js') }}"></script>
+    <script src="{{ asset('theme/plugins/bower_components/html5-editor/bootstrap-wysihtml5.js') }}"></script>
+    <script>
+    $(document).ready(function() {
+        $('.textarea_editor').wysihtml5();
+    });
+    </script>
+    <!--Style Switcher -->
+    <script src="{{ asset('theme/plugins/bower_components/styleswitcher/jQuery.style.switcher.js') }}"></script>
+    <!--condigo para que funcione la fecha -->
+
+    <script type="text/javascript">
+    (function() {
+        [].slice.call(document.querySelectorAll('.sttabs')).forEach(function(el) {
+            new CBPFWTabs(el);
+        });
+    })();
+    </script>
+    <!-- codigo para poder mandar a imprimir -->
+    <script>
+    $(document).ready(function() {
+        $("#print").click(function() {
+            var mode = 'iframe'; //popup
+            var close = mode == "popup";
+            var options = {
+                mode: mode,
+                popClose: close
+            };
+            $("div.printableArea").printArea(options);
+        });
+    });
+    </script>
+
+    <script>
+    $(document).ready(function() {
+        $('#myTable').DataTable();
+        $(document).ready(function() {
+            var table = $('#example').DataTable({
+                "columnDefs": [{
+                    "visible": false,
+                    "targets": 2
+                }],
+                "order": [
+                    [2, 'asc']
+                ],
+                "displayLength": 25,
+                "drawCallback": function(settings) {
+                    var api = this.api();
+                    var rows = api.rows({
+                        page: 'current'
+                    }).nodes();
+                    var last = null;
+                    api.column(2, {
+                        page: 'current'
+                    }).data().each(function(group, i) {
+                        if (last !== group) {
+                            $(rows).eq(i).before('<tr class="group"><td colspan="5">' + group + '</td></tr>');
+                            last = group;
+                        }
+                    });
+                }
+            });
+            // Order by the grouping
+            $('#example tbody').on('click', 'tr.group', function() {
+                var currentOrder = table.order()[0];
+                if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
+                    table.order([2, 'desc']).draw();
+                } else {
+                    table.order([2, 'asc']).draw();
+                }
+            });
+        });
+    });
+    $('#example23').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            'copy', 'csv', 'excel', 'pdf', 'print'
+        ]
+    });
+    </script>
+    <script src="{{ asset('theme/plugins/bower_components/toast-master/js/jquery.toast.js') }}"></script>
+    <!--Style Switcher -->
+    <script src="{{ asset('theme/plugins/bower_components/styleswitcher/jQuery.style.switcher.js') }}"></script>
+    {% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+{% extends 'index.html.twig' %}
+
+{% block titulo %} Nuevo Personal  {% endblock %}
+{% block contenido %}
+<!-- Comienzo de la pagina -->
+<div class="center_col" role="main"> <br>
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="white-box panel panel-default">
+          <div class="x_title">
+            <h3 class="box-title m-b-0">Nuevo Personal </h3>
+            <p class="text-muted m-b-30 font-13"> Nuevo Personal para el Sistema </p>
+          </div>
+        <div class="x_content">
+<!-- inicio formulario -->
+    {{ form_start(form, {'enctype':'multipart/form-data', 'attr' : {'novalidate':'novalidate' } }) }}
+    <div id="demo-form2" class="col-md-12 form-horizontal panel">
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Rol: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.role) }}
+            <span class="text-danger">{{ form_errors(form.role) }}</span>
+          </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Foto: </label>
+          <div class="col-sm-6"  data-provides="fileinput">
+            {{ form_widget(form.foto) }}
+            <span class="text-danger">{{ form_errors(form.foto) }}</span>
+          </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Nombre: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.nombre) }}
+            <span class="text-danger">{{ form_errors(form.nombre) }}</span>
+          </div>
+      </div>
+
+      <div class="form-group has-feedback">
+        <label for="inputEmail3" class="col-sm-3 control-label">Apellido Paterno: </label>
+          <div class="col-sm-6">
+            {{ form_widget(form.paterno) }}
+            <span class="text-danger">{{ form_errors(form.paterno) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Apellido Materno: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.materno) }}
+            <span class="text-danger">{{ form_errors(form.materno) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Cedula de Identididad: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.ci) }}
+            <span class="text-danger">{{ form_errors(form.ci) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">C.I. Expedido en: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.idCiDepartamento) }}
+            <span class="text-danger">{{ form_errors(form.idCiDepartamento) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Grado Academico: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.gradoAcademico) }}
+            <span class="text-danger">{{ form_errors(form.gradoAcademico) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Email: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.email) }}
+            <span class="text-danger">{{ form_errors(form.email) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Teléfono: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.telefono) }}
+            <span class="text-danger">{{ form_errors(form.telefono) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Usuario: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.usuario) }}
+            <span class="text-danger">{{ form_errors(form.usuario) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Contraseña: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.password) }}
+            <span class="text-danger">{{ form_errors(form.password) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Dirección: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.direccion) }}
+            <span class="text-danger">{{ form_errors(form.direccion) }}</span>
+          </div>
+      </div>
+
+      <div class="item form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Observaciones: </label>
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            {{ form_widget(form.observaciones) }}
+            <span class="text-danger">{{ form_errors(form.observaciones) }}</span>
+          </div>
+      </div>
+
+      <!-- inicio botones -->
+      <div class="form-group">
+        <div class="col-md-6 col-sm-6 col-xs-12 col-md-offset-3">
+          <button class="btn btn-default btn-rounded" type="button">
+            <a href="{{ path('usuario_index') }}">Principal </a>
+          </button>
+        <!-- inicio boton de guardado -->
+            {{ form_widget(form.save, {'attr': {'class': 'btn btn-default btn-rounded'}, 'label': ' Guardar' }) }}
+        <!-- fin boton de guardado -->
+        </div>
+      </div>
+      <!-- fin botones -->
+
+    </div>
+
+    {{ form_end(form) }}
+
+    <!-- fin formulario -->
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  <script>
+    function controlnum(e) {
+      tecla = (document.all) ? e.keyCode : e.which;
+      if (tecla==8) return true; // para la tecla de retroseso
+      else if (tecla==0||tecla==9)  return true; //<-- PARA EL TABULADOR-> su keyCode es 9 pero en tecla se esta transformando a 0 asi que porsiacaso los dos
+      //patron =/^\d{0,8}(\.\d{0,3})?$/;// -> solo letras
+      patron =/[0-9\.\-\s]/;// -> solo numeros
+      te = String.fromCharCode(tecla);
+      return patron.test(te);
+    }
+  </script>
+{% endblock %}

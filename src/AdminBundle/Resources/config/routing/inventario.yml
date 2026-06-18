@@ -1,0 +1,24 @@
+inventario_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:Inventario:index" }
+    methods:  GET
+
+inventario_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:Inventario:show" }
+    methods:  GET
+
+inventario_new:
+    path:     /new
+    defaults: { _controller: "AdminBundle:Inventario:new" }
+    methods:  [GET, POST]
+
+inventario_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:Inventario:edit" }
+    methods:  [GET, POST]
+
+inventario_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:Inventario:delete" }
+    methods:  DELETE

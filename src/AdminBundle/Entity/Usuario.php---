@@ -1,0 +1,503 @@
+<?php
+
+namespace AdminBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Usuario
+ *
+ * @ORM\Table(name="usuario", indexes={@ORM\Index(name="fk_ci_departamento", columns={"id_ci_departamento"})})
+ * @ORM\Entity
+ */
+class Usuario
+{
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="IDENTITY")
+     */
+    private $id;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="role", type="string", length=50, nullable=false)
+     */
+    private $role;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="nombre", type="string", length=50, nullable=true)
+     */
+    private $nombre = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="paterno", type="string", length=50, nullable=true)
+     */
+    private $paterno = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="materno", type="string", length=50, nullable=true)
+     */
+    private $materno = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="ci", type="string", length=50, nullable=true)
+     */
+    private $ci = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="foto", type="string", length=50, nullable=true)
+     */
+    private $foto = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="grado_academico", type="string", length=50, nullable=true)
+     */
+    private $gradoAcademico = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="grupo_sanguineo", type="string", length=50, nullable=true)
+     */
+    private $grupoSanguineo = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="email", type="string", length=50, nullable=true)
+     */
+    private $email = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="telefono", type="string", length=15, nullable=true)
+     */
+    private $telefono = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="usuario", type="string", length=50, nullable=false)
+     */
+    private $usuario;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="password", type="string", length=255, nullable=false)
+     */
+    private $password;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="direccion", type="string", length=255, nullable=true)
+     */
+    private $direccion = 'NULL';
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="observaciones", type="string", length=255, nullable=true)
+     */
+    private $observaciones = 'NULL';
+
+    /**
+     * @var \AdminBundle\Entity\Departamento
+     *
+     * @ORM\ManyToOne(targetEntity="AdminBundle\Entity\Departamento")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="id_ci_departamento", referencedColumnName="id")
+     * })
+     */
+    private $idCiDepartamento;
+
+
+
+    /**
+     * Get id
+     *
+     * @return integer
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set role
+     *
+     * @param string $role
+     *
+     * @return Usuario
+     */
+    public function setRole($role)
+    {
+        $this->role = $role;
+
+        return $this;
+    }
+
+    /**
+     * Get role
+     *
+     * @return string
+     */
+    public function getRole()
+    {
+        return $this->role;
+    }
+
+    /**
+     * Set nombre
+     *
+     * @param string $nombre
+     *
+     * @return Usuario
+     */
+    public function setNombre($nombre)
+    {
+        $this->nombre = $nombre;
+
+        return $this;
+    }
+
+    /**
+     * Get nombre
+     *
+     * @return string
+     */
+    public function getNombre()
+    {
+        return $this->nombre;
+    }
+
+    /**
+     * Set paterno
+     *
+     * @param string $paterno
+     *
+     * @return Usuario
+     */
+    public function setPaterno($paterno)
+    {
+        $this->paterno = $paterno;
+
+        return $this;
+    }
+
+    /**
+     * Get paterno
+     *
+     * @return string
+     */
+    public function getPaterno()
+    {
+        return $this->paterno;
+    }
+
+    /**
+     * Set materno
+     *
+     * @param string $materno
+     *
+     * @return Usuario
+     */
+    public function setMaterno($materno)
+    {
+        $this->materno = $materno;
+
+        return $this;
+    }
+
+    /**
+     * Get materno
+     *
+     * @return string
+     */
+    public function getMaterno()
+    {
+        return $this->materno;
+    }
+
+    /**
+     * Set ci
+     *
+     * @param string $ci
+     *
+     * @return Usuario
+     */
+    public function setCi($ci)
+    {
+        $this->ci = $ci;
+
+        return $this;
+    }
+
+    /**
+     * Get ci
+     *
+     * @return string
+     */
+    public function getCi()
+    {
+        return $this->ci;
+    }
+
+    /**
+     * Set foto
+     *
+     * @param string $foto
+     *
+     * @return Usuario
+     */
+    public function setFoto($foto)
+    {
+        $this->foto = $foto;
+
+        return $this;
+    }
+
+    /**
+     * Get foto
+     *
+     * @return string
+     */
+    public function getFoto()
+    {
+        return $this->foto;
+    }
+
+    /**
+     * Set gradoAcademico
+     *
+     * @param string $gradoAcademico
+     *
+     * @return Usuario
+     */
+    public function setGradoAcademico($gradoAcademico)
+    {
+        $this->gradoAcademico = $gradoAcademico;
+
+        return $this;
+    }
+
+    /**
+     * Get gradoAcademico
+     *
+     * @return string
+     */
+    public function getGradoAcademico()
+    {
+        return $this->gradoAcademico;
+    }
+
+    /**
+     * Set grupoSanguineo
+     *
+     * @param string $grupoSanguineo
+     *
+     * @return Usuario
+     */
+    public function setGrupoSanguineo($grupoSanguineo)
+    {
+        $this->grupoSanguineo = $grupoSanguineo;
+
+        return $this;
+    }
+
+    /**
+     * Get grupoSanguineo
+     *
+     * @return string
+     */
+    public function getGrupoSanguineo()
+    {
+        return $this->grupoSanguineo;
+    }
+
+    /**
+     * Set email
+     *
+     * @param string $email
+     *
+     * @return Usuario
+     */
+    public function setEmail($email)
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    /**
+     * Get email
+     *
+     * @return string
+     */
+    public function getEmail()
+    {
+        return $this->email;
+    }
+
+    /**
+     * Set telefono
+     *
+     * @param string $telefono
+     *
+     * @return Usuario
+     */
+    public function setTelefono($telefono)
+    {
+        $this->telefono = $telefono;
+
+        return $this;
+    }
+
+    /**
+     * Get telefono
+     *
+     * @return string
+     */
+    public function getTelefono()
+    {
+        return $this->telefono;
+    }
+
+    /**
+     * Set usuario
+     *
+     * @param string $usuario
+     *
+     * @return Usuario
+     */
+    public function setUsuario($usuario)
+    {
+        $this->usuario = $usuario;
+
+        return $this;
+    }
+
+    /**
+     * Get usuario
+     *
+     * @return string
+     */
+    public function getUsuario()
+    {
+        return $this->usuario;
+    }
+
+    /**
+     * Set password
+     *
+     * @param string $password
+     *
+     * @return Usuario
+     */
+    public function setPassword($password)
+    {
+        $this->password = $password;
+
+        return $this;
+    }
+
+    /**
+     * Get password
+     *
+     * @return string
+     */
+    public function getPassword()
+    {
+        return $this->password;
+    }
+
+    /**
+     * Set direccion
+     *
+     * @param string $direccion
+     *
+     * @return Usuario
+     */
+    public function setDireccion($direccion)
+    {
+        $this->direccion = $direccion;
+
+        return $this;
+    }
+
+    /**
+     * Get direccion
+     *
+     * @return string
+     */
+    public function getDireccion()
+    {
+        return $this->direccion;
+    }
+
+    /**
+     * Set observaciones
+     *
+     * @param string $observaciones
+     *
+     * @return Usuario
+     */
+    public function setObservaciones($observaciones)
+    {
+        $this->observaciones = $observaciones;
+
+        return $this;
+    }
+
+    /**
+     * Get observaciones
+     *
+     * @return string
+     */
+    public function getObservaciones()
+    {
+        return $this->observaciones;
+    }
+
+    /**
+     * Set idCiDepartamento
+     *
+     * @param \AdminBundle\Entity\Departamento $idCiDepartamento
+     *
+     * @return Usuario
+     */
+    public function setIdCiDepartamento(\AdminBundle\Entity\Departamento $idCiDepartamento = null)
+    {
+        $this->idCiDepartamento = $idCiDepartamento;
+
+        return $this;
+    }
+
+    /**
+     * Get idCiDepartamento
+     *
+     * @return \AdminBundle\Entity\Departamento
+     */
+    public function getIdCiDepartamento()
+    {
+        return $this->idCiDepartamento;
+    }
+}

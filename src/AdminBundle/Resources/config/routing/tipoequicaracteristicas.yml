@@ -1,0 +1,24 @@
+tipoequicaracteristicas_index:
+    path:     /
+    defaults: { _controller: "AdminBundle:TipoEquiCaracteristicas:index" }
+    methods:  GET
+
+tipoequicaracteristicas_show:
+    path:     /{id}/show
+    defaults: { _controller: "AdminBundle:TipoEquiCaracteristicas:show" }
+    methods:  GET
+
+tipoequicaracteristicas_new:
+    path:     /{id}/new
+    defaults: { _controller: "AdminBundle:TipoEquiCaracteristicas:new" }
+    methods:  [GET, POST]
+
+tipoequicaracteristicas_edit:
+    path:     /{id}/edit
+    defaults: { _controller: "AdminBundle:TipoEquiCaracteristicas:edit" }
+    methods:  [GET, POST]
+
+tipoequicaracteristicas_delete:
+    path:     /{id}/delete
+    defaults: { _controller: "AdminBundle:TipoEquiCaracteristicas:delete" }
+    methods:  DELETE
